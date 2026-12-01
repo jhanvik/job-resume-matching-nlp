@@ -42,7 +42,14 @@ Full TF-IDF run on my copy of the data (about 3 min 17 s on a cloud Linux machin
 | Matches produced | 61,765 (5 per resume) |
 | Cosine score, mean / std / max | 0.134 / 0.051 / 0.638 |
 
-From my earlier notebook run of the SBERT method (not re-run through this package): mean score about 0.59, std about 0.08 over 66,945 matches.
+SBERT (`all-MiniLM-L6-v2`) run through this package on a 200-resume sample (Apple Silicon, `mps` device; job embeddings cached after the first run):
+
+| Item | Value |
+|---|---|
+| Matches produced | 1,000 (5 per resume) |
+| Cosine score, mean / std / min / max | 0.588 / 0.079 / 0.363 / 0.808 |
+
+This is consistent with my earlier notebook run (mean about 0.59, std about 0.08 over 66,945 matches). It is a sample, not the full resume set.
 **Scores from the two methods are on different scales and must not be compared with each other.**
 
 ## Tests
@@ -53,7 +60,7 @@ uv run ruff check src tests
 ```
 
 82 unit tests cover cleaning, category mapping, candidate pools, ranking, caching, skill extraction and a CLI smoke run.
-The SBERT code path is tested with a fake encoder only; the real model is not downloaded in CI.
+Unit tests use a fake encoder (CI does not download the real model); the real SBERT path was run separately, as shown in Results.
 
 ## Limitations
 

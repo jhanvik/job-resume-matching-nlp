@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data / outputs
+*.csv
+*.parquet
+*.npy
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+venv/
+.env/
+
+# Datasets and generated outputs live in data/ and are never committed
+data/*
+*.zip
+!data/README.md

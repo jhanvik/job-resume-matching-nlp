@@ -1,0 +1,36 @@
+[project]
+name = "job-resume-matching"
+version = "0.1.0"
+description = "Match resumes to job postings with TF-IDF and SBERT, category-aware candidate pools and skill-gap analysis"
+readme = "README.md"
+authors = [
+    { name = "Jhanvi Kasundra" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+sbert = [
+    "sentence-transformers>=3.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
